@@ -267,7 +267,9 @@ PlanningScreen se reconstruit
 Figure 🔵 apparaît dans grille du jour
 ```
 
-**Persistance UI** : La case "Afficher les figures maîtrisées" est persistée dans SharedPreferences via `showLearnedProvider`
+**Persistance UI** : Le commutateur "Afficher les figures maîtrisées" est persisté dans SharedPreferences via `showLearnedProvider`.
+
+**Filtrage par lieu** : des puces permettent de sélectionner un lieu. Lorsqu'un lieu est choisi, `availableFiguresForDayProvider((date, placeId))` limite la liste aux figures dont l'identifiant figure dans `PlaceModel.figureIds`. Désélectionner la puce retire ce filtre.
 
 ---
 

@@ -14,6 +14,7 @@ Kalis est une application mobile de suivi et d'organisation de séances de calli
 - **Introduction et aide contextuelle** — Une introduction présente les bases de Kalis au premier lancement ou depuis les paramètres. Des aides décrivent les gestes disponibles dans les écrans Today, Planning, Lieux et Renfos, avec une option pour les masquer.
 - **Français et anglais** — Choisissez la langue au premier lancement ou depuis les paramètres. Le choix est mémorisé localement.
 - **Synchronisation cloud** — Vos données sont synchronisées en temps réel via Firebase Firestore et accessibles sur tous vos appareils, avec possibilité de lier un compte Google.
+- **Compte et confidentialité** — Consultez la politique de confidentialité depuis les paramètres ou préparez une demande de suppression de compte par e-mail.
 
 <table>
   <tr>
@@ -65,6 +66,7 @@ Kalis est une application mobile de suivi et d'organisation de séances de calli
 - [Google Sign-In](https://pub.dev/packages/google_sign_in) — Liaison du compte Firebase à un compte Google
 - [go_router](https://pub.dev/packages/go_router) — Navigation
 - [shared_preferences](https://pub.dev/packages/shared_preferences) — Persistance locale
+- [url_launcher](https://pub.dev/packages/url_launcher) — Ouverture de la politique de confidentialité et préparation de l'e-mail de suppression de compte
 
 ## 🗃️ Architecture
 

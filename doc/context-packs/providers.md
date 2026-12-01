@@ -116,7 +116,7 @@ Contains the heaviest business logic in the provider layer.
 | `figuresForDayProvider` | Provider.family\<…, DateTime\> | FigureModels for planned entries on a day |
 | `trainingPlannedForFigureProvider` | StreamProvider.family | TrainingPlannedModels stream for one figure |
 | `effectiveLastTrainingDateProvider` | FutureProvider.family | Last done date, falling back to last planned date if no done record exists |
-| `availableFiguresForDayProvider` | FutureProvider.family\<…, DateTime\> | Figures available to add to a given day — filters out already-planned, applies showLearned, sorts by effectiveLastTrainingDate |
+| `availableFiguresForDayProvider` | FutureProvider.family\<…, record `(DateTime date, String? placeId)`\> | Figures available to add to a given day — filters out already-planned, optionally filters by place, applies showLearned, sorts by effectiveLastTrainingDate |
 | `trainingDoneForDateProvider` | StreamProvider.family | Done trainings for a past date |
 | `plannedForPastDateProvider` | StreamProvider.family | Planned trainings for a past date |
 | `figuresForPastDateProvider` | Provider.family | FigureModels for a past date |

@@ -57,7 +57,9 @@ Relevant `FigureModel` fields: `state`, `startDate`, `paused`, `order`.
 - Excludes `learned` figures unless `showLearnedProvider == true`.
 - Sorted by `effectiveLastTrainingDate` ascending (least recently trained first).
 
-**`showLearnedProvider`**: bool persisted in SharedPreferences (`showLearnedFigures` key). Toggled via checkbox in `AddFigureToDayDialog`.
+**`showLearnedProvider`**: bool persisted in SharedPreferences (`showLearnedFigures` key). Toggled via the switch in `AddFigureToDayDialog`.
+
+**Place filtering**: `AddFigureToDayDialog` displays place chips. Selecting a place passes `placeId` with the target date to `availableFiguresForDayProvider`; that provider keeps only figures referenced by `PlaceModel.figureIds`.
 
 **Weekly activities**: `WeeklyActivitiesDialog` edits the seven map entries (weekday `1` through `7`). `WeeklyActivitiesRepository.save()` writes `WeeklyActivitiesModel` to `users/{uid}/weeklyActivities/main`. `_DayHeader` uses `weeklyActivitiesProvider` and `activityFor(date)` to show the matching short activity in a compact header badge.
 

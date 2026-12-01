@@ -337,6 +337,7 @@ La note générale n'est pas un modèle de figure mais un document unique par ut
 | **SharedPreferences** | Persistance locale des préférences |
 | **Flutter Localization** | Support multilingue (.arb files) |
 | **Google Sign-In** | Authentification avec compte Google (optionnel) |
+| **url_launcher** | Ouverture de la politique de confidentialité et préparation du lien e-mail de suppression |
 
 ### Architecture & Patterns
 

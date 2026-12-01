@@ -19,6 +19,8 @@ SettingsScreen
 
 The screen also includes a `Figures archived` tile that pushes `/archived-figures`, plus an onboarding replay action (`/onboarding`), a French/English locale selector, and a persisted switch for contextual help bubbles (`help_bubbles_enabled`). The locale is stored under `app_locale` and controlled by `appLocaleProvider`.
 
+The screen also includes a privacy-policy tile that opens the external Kalis policy URL and an account-deletion tile that prepares a `mailto:` request containing the current Firebase UID and, when available, the account email. The request is sent through the user's mail app; this does not directly delete account data.
+
 No sub-dialogs except the inline confirmation dialog for the `credential-already-in-use` case.
 
 ---

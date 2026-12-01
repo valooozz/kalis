@@ -67,7 +67,7 @@ Providers et responsabilités :
 - `figuresForDayProvider` : combine `plannedForDayProvider` et `figuresProvider` pour fournir les `FigureModel` planifiées.
 - `effectiveLastTrainingDateProvider` : calcule la date effective du dernier entraînement en combinant `lastTrainingDateProvider` et `trainingPlannedForFigureProvider` (et `todayProvider`).
 - `trainingPlannedForFigureProvider` : stream des `TrainingPlannedModel` pour une figure (dep. repo).
-- `availableFiguresForDayProvider` : logique métier pour sélectionner et trier les figures disponibles un jour donné ; dépend de `figuresProvider`, `plannedForDayProvider`, `showLearnedProvider`, `effectiveLastTrainingDateProvider`, et `nextTrainingDateAfterDayProvider`.
+- `availableFiguresForDayProvider` : logique métier pour sélectionner et trier les figures disponibles un jour donné ; accepte un enregistrement `(date, placeId)`, peut restreindre la liste aux `figureIds` d'un lieu, puis dépend de `figuresProvider`, `plannedForDayProvider`, `showLearnedProvider`, `effectiveLastTrainingDateProvider`, et `nextTrainingDateAfterDayProvider`.
 - `trainingDoneForDateProvider`, `plannedForPastDateProvider`, `figuresForPastDateProvider` : providers utilitaires basés sur les repositories.
 
 Ces providers contiennent une logique métier importante pour le planning et utilisent largement d'autres providers pour agréger les données.

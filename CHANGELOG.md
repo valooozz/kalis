@@ -1,8 +1,15 @@
 # Version 1
 
+## v1.26.0
+
+- Ajout d'une politique de confidentialité accessible depuis les paramètres.
+- Ajout d'une demande de suppression de compte par e-mail, préparée avec l'UID Firebase et l'adresse e-mail si disponible.
+- Modification du style de l'activation de l'affichage des figures maîtrisées dans le Dialog d'ajout de figures à un jour.
+- Correction du formatage des dates selon la langue active.
+
 ## v1.25.1
 
-- Correction de l'onglet Figures qui revenait en haut quand on changeait l'ordre des figures
+- Correction de l'onglet Figures qui revenait en haut quand on changeait l'ordre des figures.
 
 ## v1.25.0
 

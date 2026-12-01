@@ -11,6 +11,8 @@ La page **Settings** (Paramètres) est l'interface de gestion des paramètres ut
 - 📧 **Afficher** l'email du compte Google connecté
 - ⚠️ **Gérer** le cas où le compte Google est déjà utilisé par un autre compte
 - 🔄 **Synchroniser** l'état d'authentification après la liaison
+- 🔒 **Consulter** la politique de confidentialité
+- 🗑️ **Préparer** une demande de suppression du compte
 
 ---
 
@@ -128,7 +130,7 @@ Scaffold(
 
 La section « Aide » propose « Revoir l'introduction », qui ouvre la route `/onboarding`, une tuile « Langue » permettant de choisir Français ou Anglais, et une option « Afficher les bulles d'aide ». La langue est persistée sous `app_locale` dans SharedPreferences par `AppLocaleNotifier`; le choix réactualise `locale` dans `KalisApp`.
 
-Au premier lancement, tant qu'aucune langue n'est enregistrée, le routeur redirige vers `/language`. `LanguageSelectionScreen` propose les deux langues, puis dirige l'utilisateur vers `/onboarding` si l'introduction reste à voir ou vers `/today` sinon.
+Au premier lancement, tant qu'aucune langue n'est enregistrée, le routeur redirige vers `/language`. `LanguageSelectionScreen` propose les deux langues, puis dirige l'utilisateur vers `/onboarding` si l'introduction reste à voir ou vers `/figures` sinon.
 
 L'option d'aide stocke sa valeur sous `help_bubbles_enabled` dans SharedPreferences et masque les boutons `?` de Today, Planning, Lieux et Renfos lorsqu'elle est désactivée.
 
@@ -140,6 +142,12 @@ Le premier lancement redirige automatiquement vers `/onboarding` tant que `onboa
 La section Compte contient une tuile ouvrant `/archived-figures`. L'écran associé affiche toutes les figures dont le champ `archived` vaut `true`, quel que soit leur statut ou leur couleur. Chaque carte ouvre `FigureDetailDialog`. Dans ce dialogue, une figure archivée peut être restaurée directement via le bouton `Restaurer`; elle ne propose pas le bouton `Modifier` tant qu'elle reste archivée.
 
 Une liste vide affiche le message dédié lorsqu'aucune figure n'est archivée.
+
+### Confidentialité et suppression du compte
+
+La section Aide contient une tuile « Politique de confidentialité ». Elle ouvre `https://valooozz.github.io/privacy-policies/kalis/` dans une application externe.
+
+La section Compte contient une tuile « Demander la suppression du compte ». Lors du tap, l'application récupère l'UID Firebase courant et prépare un lien `mailto:` vers `valentin.yvre@gmail.com`. Le sujet et le corps localisés incluent l'UID; l'adresse e-mail Firebase est ajoutée au message lorsqu'elle existe. L'application indique si les informations du compte ou le client de messagerie sont indisponibles. Cette action prépare uniquement une demande par e-mail: elle ne supprime pas immédiatement les données Firebase.
 
 ### État : Non lié à Google
 
