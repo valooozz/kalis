@@ -299,6 +299,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLanguage => 'Language';
 
   @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsPrivacyPolicySubtitle => 'Read our privacy policy';
+
+  @override
   String get languageFrench => 'French';
 
   @override

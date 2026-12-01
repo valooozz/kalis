@@ -2,8 +2,11 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kalis/l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../providers/core_providers.dart';
 import 'package:go_router/go_router.dart';
+
+const _privacyPolicyUrl = 'https://valooozz.github.io/privacy-policies/kalis/';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -61,6 +64,15 @@ class SettingsScreen extends ConsumerWidget {
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _chooseLanguage(context, ref, lbl),
+              ),
+              _SettingsTile(
+                icon: Icons.privacy_tip_outlined,
+                title: lbl.settingsPrivacyPolicy,
+                subtitle: lbl.settingsPrivacyPolicySubtitle,
+                onTap: () => launchUrl(
+                  Uri.parse(_privacyPolicyUrl),
+                  mode: LaunchMode.externalApplication,
+                ),
               ),
 
               // Section compte

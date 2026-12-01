@@ -301,6 +301,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsLanguage => 'Langue';
 
   @override
+  String get settingsPrivacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get settingsPrivacyPolicySubtitle =>
+      'Consulter notre politique de confidentialité';
+
+  @override
   String get languageFrench => 'Français';
 
   @override

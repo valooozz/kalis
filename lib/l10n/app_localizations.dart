@@ -626,6 +626,18 @@ abstract class AppLocalizations {
   /// **'Langue'**
   String get settingsLanguage;
 
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsPrivacyPolicySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consulter notre politique de confidentialité'**
+  String get settingsPrivacyPolicySubtitle;
+
   /// No description provided for @languageFrench.
   ///
   /// In fr, this message translates to:

@@ -144,6 +144,8 @@
     "settingsHelpBubbles": "Show help bubbles",
     "settingsHelpBubblesSubtitle": "Show ? buttons on screens",
     "settingsLanguage": "Language",
+    "settingsPrivacyPolicy": "Privacy policy",
+    "settingsPrivacyPolicySubtitle": "Read our privacy policy",
     "languageFrench": "French",
     "languageEnglish": "English",
     "onboardingSkip": "Skip",

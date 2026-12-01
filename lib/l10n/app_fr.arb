@@ -144,6 +144,8 @@
     "settingsHelpBubbles": "Afficher les bulles d'aide",
     "settingsHelpBubblesSubtitle": "Afficher les boutons ? sur les écrans",
     "settingsLanguage": "Langue",
+    "settingsPrivacyPolicy": "Politique de confidentialité",
+    "settingsPrivacyPolicySubtitle": "Consulter notre politique de confidentialité",
     "languageFrench": "Français",
     "languageEnglish": "Anglais",
     "onboardingSkip": "Passer",
