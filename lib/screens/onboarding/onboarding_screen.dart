@@ -275,9 +275,26 @@ class _PlanningIllustration extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
         child: Column(
           children: [
-            Text(
-              '${lbl.addFigure} · Aujourd\'hui',
-              style: theme.textTheme.titleMedium,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${lbl.addFigure}\nAujourd\'hui',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
+                Tooltip(
+                  message: lbl.showLearnedFigures,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(FigureState.learned.icon),
+                      const SizedBox(width: 8),
+                      Switch(value: false, onChanged: (_) {}),
+                    ],
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -296,13 +313,6 @@ class _PlanningIllustration extends StatelessWidget {
                   onSelected: (_) {},
                 ),
               ],
-            ),
-            CheckboxListTile(
-              value: false,
-              onChanged: (_) {},
-              title: Text(lbl.showLearnedFigures),
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
             ),
             const Divider(height: 12),
             _MiniFigureCard(

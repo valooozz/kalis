@@ -38,9 +38,30 @@ class _AddFigureToDayDialogState extends ConsumerState<AddFigureToDayDialog> {
 
     return AlertDialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
-      title: Text(
-        '${lbl.addFigure}\n${widget.date.toShortLabel(Localizations.localeOf(context))}',
-        style: theme.textTheme.titleMedium,
+      title: Row(
+        children: [
+          Expanded(
+            child: Text(
+              '${lbl.addFigure}\n${widget.date.toShortLabel(Localizations.localeOf(context))}',
+              style: theme.textTheme.titleMedium,
+            ),
+          ),
+          Tooltip(
+            message: lbl.showLearnedFigures,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(FigureState.learned.icon),
+                SizedBox(width: 8),
+                Switch(
+                  value: showLearned,
+                  onChanged: (_) =>
+                      ref.read(showLearnedProvider.notifier).toggle(),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
       content: SizedBox(
         width: double.maxFinite,
@@ -101,19 +122,6 @@ class _AddFigureToDayDialogState extends ConsumerState<AddFigureToDayDialog> {
               },
             ),
 
-            Material(
-              borderRadius: BorderRadius.circular(8),
-              clipBehavior: Clip.antiAlias,
-              color: Colors.transparent,
-              child: CheckboxListTile(
-                value: showLearned,
-                onChanged: (_) =>
-                    ref.read(showLearnedProvider.notifier).toggle(),
-                title: Text(lbl.showLearnedFigures),
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-              ),
-            ),
             const Divider(),
             Flexible(
               child: availableAsync.when(
