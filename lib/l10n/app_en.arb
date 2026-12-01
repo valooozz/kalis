@@ -138,6 +138,30 @@
     },
     "resumeFigure": "Resume",
     "settingsAccountSection": "Account",
+    "settingsDeleteAccount": "Request account deletion",
+    "settingsDeleteAccountSubtitle": "An email will be prepared with the account UID. Processing takes up to seven calendar days.",
+    "settingsDeleteAccountUnavailable": "Unable to retrieve account information.",
+    "settingsDeleteAccountMailUnavailable": "Unable to open the mail app.",
+    "settingsDeleteAccountEmailSubject": "Request to delete my Kalis account",
+    "settingsDeleteAccountEmailBodyWithEmail": "Hello,\n\nI would like to request the deletion of my Kalis account.\n\nAccount UID: {uid}\nAssociated email: {email}\n\nPlease process my request within seven calendar days.",
+    "@settingsDeleteAccountEmailBodyWithEmail": {
+        "placeholders": {
+            "uid": {
+                "type": "String"
+            },
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "settingsDeleteAccountEmailBodyWithoutEmail": "Hello,\n\nI would like to request the deletion of my Kalis account.\n\nAccount UID: {uid}\n\nPlease process my request within seven calendar days.",
+    "@settingsDeleteAccountEmailBodyWithoutEmail": {
+        "placeholders": {
+            "uid": {
+                "type": "String"
+            }
+        }
+    },
     "settingsHelpSection": "Help",
     "settingsReplayOnboarding": "Replay the introduction",
     "settingsReplayOnboardingSubtitle": "Rediscover the basics of Kalis",

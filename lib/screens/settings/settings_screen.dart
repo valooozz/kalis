@@ -15,6 +15,9 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lbl = AppLocalizations.of(context)!;
     final isLinkedToGoogle = ref.watch(isLinkedToGoogleProvider);
+    final user =
+        ref.watch(authStateProvider).valueOrNull ??
+        FirebaseAuth.instance.currentUser;
 
     return Scaffold(
       body: CustomScrollView(
@@ -83,6 +86,12 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: lbl.archivedFiguresSubtitle,
                 onTap: () => context.push('/archived-figures'),
               ),
+              _SettingsTile(
+                icon: Icons.delete_outline,
+                title: lbl.settingsDeleteAccount,
+                subtitle: lbl.settingsDeleteAccountSubtitle,
+                onTap: () => _requestAccountDeletion(context, user, lbl),
+              ),
               if (!isLinkedToGoogle)
                 _SettingsTile(
                   icon: Icons.account_circle,
@@ -104,6 +113,37 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _requestAccountDeletion(
+    BuildContext context,
+    User? user,
+    AppLocalizations lbl,
+  ) async {
+    final uid = user?.uid;
+    if (uid == null || uid.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(lbl.settingsDeleteAccountUnavailable)),
+      );
+      return;
+    }
+
+    final email = user?.email;
+    final body = email == null || email.isEmpty
+        ? lbl.settingsDeleteAccountEmailBodyWithoutEmail(uid)
+        : lbl.settingsDeleteAccountEmailBodyWithEmail(uid, email);
+    final uri = Uri.parse(
+      'mailto:valentin.yvre@gmail.com'
+      '?subject=${Uri.encodeComponent(lbl.settingsDeleteAccountEmailSubject)}'
+      '&body=${Uri.encodeComponent(body)}',
+    );
+
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!launched && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(lbl.settingsDeleteAccountMailUnavailable)),
+      );
+    }
   }
 
   Future<void> _chooseLanguage(

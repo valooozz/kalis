@@ -590,6 +590,48 @@ abstract class AppLocalizations {
   /// **'Compte'**
   String get settingsAccountSection;
 
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demander la suppression du compte'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsDeleteAccountSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un e-mail sera préparé avec l\'UID du compte. Traitement sous sept jours calendaires.'**
+  String get settingsDeleteAccountSubtitle;
+
+  /// No description provided for @settingsDeleteAccountUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de récupérer les informations du compte.'**
+  String get settingsDeleteAccountUnavailable;
+
+  /// No description provided for @settingsDeleteAccountMailUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ouvrir l\'application de messagerie.'**
+  String get settingsDeleteAccountMailUnavailable;
+
+  /// No description provided for @settingsDeleteAccountEmailSubject.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande de suppression de mon compte Kalis'**
+  String get settingsDeleteAccountEmailSubject;
+
+  /// No description provided for @settingsDeleteAccountEmailBodyWithEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour,\n\nJe souhaite demander la suppression de mon compte Kalis.\n\nUID du compte : {uid}\nAdresse e-mail associée : {email}\n\nMerci de traiter ma demande dans un délai maximal de sept jours calendaires.'**
+  String settingsDeleteAccountEmailBodyWithEmail(String uid, String email);
+
+  /// No description provided for @settingsDeleteAccountEmailBodyWithoutEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour,\n\nJe souhaite demander la suppression de mon compte Kalis.\n\nUID du compte : {uid}\n\nMerci de traiter ma demande dans un délai maximal de sept jours calendaires.'**
+  String settingsDeleteAccountEmailBodyWithoutEmail(String uid);
+
   /// No description provided for @settingsHelpSection.
   ///
   /// In fr, this message translates to:

@@ -281,6 +281,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsAccountSection => 'Compte';
 
   @override
+  String get settingsDeleteAccount => 'Demander la suppression du compte';
+
+  @override
+  String get settingsDeleteAccountSubtitle =>
+      'Un e-mail sera préparé avec l\'UID du compte. Traitement sous sept jours calendaires.';
+
+  @override
+  String get settingsDeleteAccountUnavailable =>
+      'Impossible de récupérer les informations du compte.';
+
+  @override
+  String get settingsDeleteAccountMailUnavailable =>
+      'Impossible d\'ouvrir l\'application de messagerie.';
+
+  @override
+  String get settingsDeleteAccountEmailSubject =>
+      'Demande de suppression de mon compte Kalis';
+
+  @override
+  String settingsDeleteAccountEmailBodyWithEmail(String uid, String email) {
+    return 'Bonjour,\n\nJe souhaite demander la suppression de mon compte Kalis.\n\nUID du compte : $uid\nAdresse e-mail associée : $email\n\nMerci de traiter ma demande dans un délai maximal de sept jours calendaires.';
+  }
+
+  @override
+  String settingsDeleteAccountEmailBodyWithoutEmail(String uid) {
+    return 'Bonjour,\n\nJe souhaite demander la suppression de mon compte Kalis.\n\nUID du compte : $uid\n\nMerci de traiter ma demande dans un délai maximal de sept jours calendaires.';
+  }
+
+  @override
   String get settingsHelpSection => 'Aide';
 
   @override

@@ -138,6 +138,30 @@
     },
     "resumeFigure": "Reprendre",
     "settingsAccountSection": "Compte",
+    "settingsDeleteAccount": "Demander la suppression du compte",
+    "settingsDeleteAccountSubtitle": "Un e-mail sera préparé avec l'UID du compte. Traitement sous sept jours calendaires.",
+    "settingsDeleteAccountUnavailable": "Impossible de récupérer les informations du compte.",
+    "settingsDeleteAccountMailUnavailable": "Impossible d'ouvrir l'application de messagerie.",
+    "settingsDeleteAccountEmailSubject": "Demande de suppression de mon compte Kalis",
+    "settingsDeleteAccountEmailBodyWithEmail": "Bonjour,\n\nJe souhaite demander la suppression de mon compte Kalis.\n\nUID du compte : {uid}\nAdresse e-mail associée : {email}\n\nMerci de traiter ma demande dans un délai maximal de sept jours calendaires.",
+    "@settingsDeleteAccountEmailBodyWithEmail": {
+        "placeholders": {
+            "uid": {
+                "type": "String"
+            },
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "settingsDeleteAccountEmailBodyWithoutEmail": "Bonjour,\n\nJe souhaite demander la suppression de mon compte Kalis.\n\nUID du compte : {uid}\n\nMerci de traiter ma demande dans un délai maximal de sept jours calendaires.",
+    "@settingsDeleteAccountEmailBodyWithoutEmail": {
+        "placeholders": {
+            "uid": {
+                "type": "String"
+            }
+        }
+    },
     "settingsHelpSection": "Aide",
     "settingsReplayOnboarding": "Revoir l'introduction",
     "settingsReplayOnboardingSubtitle": "Découvre à nouveau les bases de Kalis",
