@@ -1,8 +1,20 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:kalis/core/utils/date_utils.dart';
 
-void main() {
+void main() async {
+  await initializeDateFormatting('en');
+  await initializeDateFormatting('fr');
+
   group('AppDateUtils', () {
+    test('formats short labels using the requested locale', () {
+      final date = DateTime(2024, 1, 15);
+
+      expect(date.toShortLabel(const Locale('en')), 'Mon 15 Jan');
+      expect(date.toShortLabel(const Locale('fr')), 'lun. 15 janv.');
+    });
+
     test('adds calendar days across a daylight-saving transition', () {
       final transitionDay = DateTime(2026, 10, 25);
       final days = List.generate(4, transitionDay.addCalendarDays);

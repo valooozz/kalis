@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:kalis/l10n/app_localizations.dart';
 
 extension AppDateUtils on DateTime {
@@ -24,32 +25,8 @@ extension AppDateUtils on DateTime {
     return dateOnly.isBefore(now);
   }
 
-  // Formate la date en "lun. 15 jan."
   String toShortLabel(Locale locale) {
-    final weekdays = {
-      1: 'lun.',
-      2: 'mar.',
-      3: 'mer.',
-      4: 'jeu.',
-      5: 'ven.',
-      6: 'sam.',
-      7: 'dim.',
-    };
-    final months = {
-      1: 'jan.',
-      2: 'fév.',
-      3: 'mar.',
-      4: 'avr.',
-      5: 'mai',
-      6: 'juin',
-      7: 'juil.',
-      8: 'août',
-      9: 'sep.',
-      10: 'oct.',
-      11: 'nov.',
-      12: 'déc.',
-    };
-    return '${weekdays[weekday]} $day ${months[month]}';
+    return DateFormat('EEE d MMM', locale.toString()).format(this);
   }
 
   // Formate la date en "15/01/2024"

@@ -35,7 +35,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     await preferences.setBool(onboardingSeenKey, true);
     ref.invalidate(onboardingSeenProvider);
     if (!mounted) return;
-    context.go('/today');
+    context.go('/figures');
   }
 
   void _next() {
