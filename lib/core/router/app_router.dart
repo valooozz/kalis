@@ -16,38 +16,10 @@ import '../../screens/renfos/renfos_screen.dart';
 
 // Provider du router
 final routerProvider = Provider<GoRouter>((ref) {
-  final authState = ref.watch(authStateProvider);
-  final onboardingSeen = ref.watch(onboardingSeenProvider);
-  final appLocale = ref.watch(appLocaleProvider);
-
-  return GoRouter(
+  final router = GoRouter(
     initialLocation: '/',
-    redirect: (context, state) {
-      if (authState.isLoading ||
-          onboardingSeen.isLoading ||
-          appLocale.isLoading) {
-        return null;
-      }
-
-      final seen = onboardingSeen.valueOrNull ?? false;
-      final hasChosenLocale = appLocale.valueOrNull != null;
-      final path = state.uri.path;
-      final isOnboarding = state.uri.path == '/onboarding';
-
-      if (!hasChosenLocale && path != '/language') return '/language';
-      if (hasChosenLocale && path == '/language') {
-        return seen ? '/today' : '/onboarding';
-      }
-      if (!seen && !isOnboarding) return '/onboarding';
-      if (path == '/') return '/today';
-      return null;
-    },
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) =>
-            const Scaffold(body: Center(child: CircularProgressIndicator())),
-      ),
+      GoRoute(path: '/', builder: (context, state) => const _StartupScreen()),
       GoRoute(
         path: '/language',
         builder: (context, state) => const LanguageSelectionScreen(),
@@ -102,4 +74,42 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+
+  ref.onDispose(router.dispose);
+  return router;
 });
+
+class _StartupScreen extends ConsumerStatefulWidget {
+  const _StartupScreen();
+
+  @override
+  ConsumerState<_StartupScreen> createState() => _StartupScreenState();
+}
+
+class _StartupScreenState extends ConsumerState<_StartupScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _resolveDestination());
+  }
+
+  Future<void> _resolveDestination() async {
+    await ref.read(authStateProvider.future);
+    final locale = await ref.read(appLocaleProvider.future);
+    final seen = await ref.read(onboardingSeenProvider.future);
+    if (!mounted) return;
+
+    context.go(
+      locale == null
+          ? '/language'
+          : seen
+          ? '/today'
+          : '/onboarding',
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
+  }
+}
