@@ -1,5 +1,9 @@
 # Version 1
 
+## v1.27.2
+
+- Ajustement des barres d'en-tête des écrans plein écran pour éviter la superposition avec la flèche retour.
+
 ## v1.27.1
 
 - Correction de l'erreur au démarrage: la sélection de la langue et l'introduction sont désormais résolues par l'écran initial après chargement de l'état d'authentification et des préférences.

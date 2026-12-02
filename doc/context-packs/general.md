@@ -123,7 +123,7 @@ providers/   core_providers, figure_providers, place_providers,
 screens/     main/, today/, planning/, figures/, places/, records/, settings/
 widgets/     figure_card, figure_square_card, journal_entry_tile,
              place_card, color_picker_row, color_filter_dialog,
-             date_row, record_display
+             back_aware_flexible_space_bar, date_row, record_display
 l10n/        French and English (app_fr.arb, app_en.arb)
 ```
 

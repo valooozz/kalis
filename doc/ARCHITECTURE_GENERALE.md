@@ -117,6 +117,7 @@ lib/
 │   └── today/                        # Séance du jour
 │
 ├── widgets/                           # Composants UI réutilisables
+│   ├── back_aware_flexible_space_bar.dart # Titre adaptatif des AppBar extensibles
 │   ├── color_filter_dialog.dart      # Filtre couleur
 │   ├── color_picker_row.dart         # Sélecteur de couleur
 │   ├── figure_card.dart              # Carte figure
@@ -131,6 +132,12 @@ lib/
     ├── app_localizations_fr.dart     # Implémentation FR
     └── app_fr.arb                    # Ressources de traduction
 ```
+
+### Barres d'en-tête extensibles
+
+Les écrans plein écran utilisent `BackAwareFlexibleSpaceBar` dans leur `SliverAppBar` lorsqu'un titre doit rester lisible autour du bouton de retour. Le widget mesure la progression de réduction de l'en-tête et déplace progressivement le titre depuis la marge normale vers une position alignée à droite du bouton de retour.
+
+Il est actuellement utilisé par les écrans Places, Records, Renfos, Paramètres et peut être repris pour toute nouvelle `SliverAppBar` pleine page nécessitant ce comportement.
 
 ---
 

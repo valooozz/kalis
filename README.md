@@ -81,7 +81,7 @@ lib/
 ├── providers/     # Providers Riverpod (figures, planning, activités, lieux, renfos, langue, note générale)
 ├── repositories/  # Accès aux données Firestore et collections utilisateur
 ├── screens/       # Écrans, dialogs et écrans plein écran (settings, archived figures, records, places, renfos)
-├── widgets/       # Widgets réutilisables, cartes, sélecteurs, composants UI
+├── widgets/       # Widgets réutilisables, cartes, sélecteurs, composants UI (dont les barres d'en-tête adaptatives)
 ├── services/      # Export des données utilisateur et services applicatifs transverses
 ├── main.dart      # Initialisation Firebase, auth anonyme et démarrage de l'application
 ├── firebase_options.dart  # Configuration Firebase générée
