@@ -1,5 +1,9 @@
 # Version 1
 
+## v1.27.3
+
+- Nouveau google-service.json pour signature du Play Store
+
 ## v1.27.2
 
 - Ajustement des barres d'en-tête des écrans plein écran pour éviter la superposition avec la flèche retour.
