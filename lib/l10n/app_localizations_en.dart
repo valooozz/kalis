@@ -283,8 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsExportData => 'Export my data';
 
   @override
-  String get settingsExportDataSubtitle =>
-      'Share a JSON copy of your Firestore data';
+  String get settingsExportDataSubtitle => 'Share a JSON copy of your data';
 
   @override
   String get settingsExportDataUnavailable =>

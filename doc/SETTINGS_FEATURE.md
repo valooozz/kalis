@@ -12,6 +12,7 @@ La page **Settings** (Paramètres) est l'interface de gestion des paramètres ut
 - ⚠️ **Gérer** le cas où le compte Google est déjà utilisé par un autre compte
 - 🔄 **Synchroniser** l'état d'authentification après la liaison
 - 🔒 **Consulter** la politique de confidentialité
+- 📥 **Exporter** une copie JSON des données personnelles
 - 🗑️ **Préparer** une demande de suppression du compte
 
 ---
@@ -71,6 +72,7 @@ SettingsScreen (écran principal)
 - Proposer l'accès à la liste des figures archivées
 - Permettre de rejouer l'introduction via `/onboarding`
 - Permettre d'activer ou masquer les bulles d'aide contextuelle
+- Exporter les données personnelles dans un fichier JSON partageable
 - Surveiller le statut de liaison avec Google via `isLinkedToGoogleProvider`
 - Afficher le compte Google lié via `authStateProvider`
 - Gérer les actions de liaison et les dialogues
@@ -142,6 +144,14 @@ Le premier lancement redirige automatiquement vers `/onboarding` tant que `onboa
 La section Compte contient une tuile ouvrant `/archived-figures`. L'écran associé affiche toutes les figures dont le champ `archived` vaut `true`, quel que soit leur statut ou leur couleur. Chaque carte ouvre `FigureDetailDialog`. Dans ce dialogue, une figure archivée peut être restaurée directement via le bouton `Restaurer`; elle ne propose pas le bouton `Modifier` tant qu'elle reste archivée.
 
 Une liste vide affiche le message dédié lorsqu'aucune figure n'est archivée.
+
+### Export des données
+
+La section Compte contient une tuile « Exporter mes données ». Elle récupère l'UID Firebase courant, puis `UserDataExportService` lit le document racine `users/{uid}` et les collections `figures`, `places`, `renfos`, `trainingDone`, `trainingPlanned`, `journalEntries`, `renfoDone`, `generalNote` et `weeklyActivities`.
+
+L'export est encodé en JSON indenté, partagé via `share_plus` sous un nom `kalis-data-{timestamp}.json`, avec le type MIME `application/json`. Les valeurs Firestore comme `Timestamp`, `GeoPoint`, `DocumentReference` et `Blob` sont converties dans une représentation JSON adaptée. Cette action ne supprime ni ne modifie les données Firestore.
+
+Si l'UID est indisponible ou si la lecture/partage échoue, l'écran affiche un message localisé. Une indication de chargement reste visible pendant l'opération.
 
 ### Confidentialité et suppression du compte
 

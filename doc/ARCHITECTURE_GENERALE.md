@@ -338,6 +338,13 @@ La note générale n'est pas un modèle de figure mais un document unique par ut
 | **Flutter Localization** | Support multilingue (.arb files) |
 | **Google Sign-In** | Authentification avec compte Google (optionnel) |
 | **url_launcher** | Ouverture de la politique de confidentialité et préparation du lien e-mail de suppression |
+| **share_plus** | Partage de l'export JSON des données utilisateur depuis les paramètres |
+
+### Services applicatifs
+
+| Service | Usage |
+|---------|-------|
+| `UserDataExportService` | Lit le document utilisateur et les neuf collections personnelles, convertit les valeurs Firestore en JSON, puis retourne un objet prêt à être partagé |
 
 ### Architecture & Patterns
 

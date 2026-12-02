@@ -599,7 +599,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsExportDataSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Partager une copie JSON de vos données Firestore'**
+  /// **'Partager une copie JSON de vos données'**
   String get settingsExportDataSubtitle;
 
   /// No description provided for @settingsExportDataUnavailable.

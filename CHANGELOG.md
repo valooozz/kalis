@@ -1,5 +1,10 @@
 # Version 1
 
+## v1.27.0
+
+- Ajout d'un export JSON des données de l'utilisateur depuis les paramètres, avec partage via les applications disponibles sur l'appareil.
+- Configuration de la signature Android release à partir de `android/key.properties`.
+
 ## v1.26.0
 
 - Ajout d'une politique de confidentialité accessible depuis les paramètres.

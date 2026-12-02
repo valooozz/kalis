@@ -14,7 +14,7 @@ Kalis est une application mobile de suivi et d'organisation de séances de calli
 - **Introduction et aide contextuelle** — Une introduction présente les bases de Kalis au premier lancement ou depuis les paramètres. Des aides décrivent les gestes disponibles dans les écrans Today, Planning, Lieux et Renfos, avec une option pour les masquer.
 - **Français et anglais** — Choisissez la langue au premier lancement ou depuis les paramètres. Le choix est mémorisé localement.
 - **Synchronisation cloud** — Vos données sont synchronisées en temps réel via Firebase Firestore et accessibles sur tous vos appareils, avec possibilité de lier un compte Google.
-- **Compte et confidentialité** — Consultez la politique de confidentialité depuis les paramètres ou préparez une demande de suppression de compte par e-mail.
+- **Compte et confidentialité** — Consultez la politique de confidentialité depuis les paramètres, exportez une copie JSON de vos données ou préparez une demande de suppression de compte par e-mail.
 
 <table>
   <tr>
@@ -67,6 +67,7 @@ Kalis est une application mobile de suivi et d'organisation de séances de calli
 - [go_router](https://pub.dev/packages/go_router) — Navigation
 - [shared_preferences](https://pub.dev/packages/shared_preferences) — Persistance locale
 - [url_launcher](https://pub.dev/packages/url_launcher) — Ouverture de la politique de confidentialité et préparation de l'e-mail de suppression de compte
+- [share_plus](https://pub.dev/packages/share_plus) — Partage de l'export JSON des données utilisateur
 
 ## 🗃️ Architecture
 
@@ -81,6 +82,7 @@ lib/
 ├── repositories/  # Accès aux données Firestore et collections utilisateur
 ├── screens/       # Écrans, dialogs et écrans plein écran (settings, archived figures, records, places, renfos)
 ├── widgets/       # Widgets réutilisables, cartes, sélecteurs, composants UI
+├── services/      # Export des données utilisateur et services applicatifs transverses
 ├── main.dart      # Initialisation Firebase, auth anonyme et démarrage de l'application
 ├── firebase_options.dart  # Configuration Firebase générée
 └── ...
@@ -115,6 +117,17 @@ flutter run
 ```
 
 ### Générer un APK
+
+Pour une compilation Android release, placez le fichier `android/key.properties` à côté des fichiers de configuration Gradle avec les propriétés suivantes :
+
+```properties
+keyAlias=<alias de la clé>
+keyPassword=<mot de passe de la clé>
+storeFile=<chemin vers le fichier keystore>
+storePassword=<mot de passe du keystore>
+```
+
+La signature de release utilise cette configuration lorsqu'elle est disponible. Sans `android/key.properties`, les builds release Android peuvent être configurés autrement dans l'environnement local.
 
 ```bash
 flutter build apk --release --split-per-abi
