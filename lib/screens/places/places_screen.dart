@@ -4,6 +4,7 @@ import 'package:kalis/l10n/app_localizations.dart';
 import 'package:kalis/providers/place_providers.dart';
 import 'package:kalis/widgets/place_card.dart';
 import 'package:kalis/widgets/help_dialog_button.dart';
+import 'package:kalis/widgets/back_aware_flexible_space_bar.dart';
 import 'place_form_dialog.dart';
 import 'place_detail_dialog.dart';
 
@@ -26,6 +27,7 @@ class PlacesScreen extends ConsumerWidget {
                 SliverAppBar(
                   pinned: true,
                   expandedHeight: 120,
+                  centerTitle: false,
                   actions: [
                     HelpDialogButton(
                       tooltip: lbl.placesHelpTitle,
@@ -34,9 +36,8 @@ class PlacesScreen extends ConsumerWidget {
                       closeLabel: lbl.buttonClose,
                     ),
                   ],
-                  flexibleSpace: FlexibleSpaceBar(
+                  flexibleSpace: BackAwareFlexibleSpaceBar(
                     title: Text(lbl.placesTitle),
-                    titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
                   ),
                 ),
                 SliverFillRemaining(
@@ -52,6 +53,7 @@ class PlacesScreen extends ConsumerWidget {
               SliverAppBar(
                 pinned: true,
                 expandedHeight: 120,
+                centerTitle: false,
                 actions: [
                   HelpDialogButton(
                     tooltip: lbl.placesHelpTitle,
@@ -60,9 +62,8 @@ class PlacesScreen extends ConsumerWidget {
                     closeLabel: lbl.buttonClose,
                   ),
                 ],
-                flexibleSpace: FlexibleSpaceBar(
+                flexibleSpace: BackAwareFlexibleSpaceBar(
                   title: Text(lbl.placesTitle),
-                  titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
                 ),
               ),
               SliverList.builder(

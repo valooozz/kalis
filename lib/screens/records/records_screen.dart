@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kalis/l10n/app_localizations.dart';
 import 'package:kalis/models/figure_model.dart';
 import 'package:kalis/providers/figure_providers.dart';
+import 'package:kalis/widgets/back_aware_flexible_space_bar.dart';
 
 class RecordsScreen extends ConsumerWidget {
   const RecordsScreen({super.key});
@@ -24,9 +25,9 @@ class RecordsScreen extends ConsumerWidget {
               SliverAppBar(
                 pinned: true,
                 expandedHeight: 120,
-                flexibleSpace: FlexibleSpaceBar(
+                centerTitle: false,
+                flexibleSpace: BackAwareFlexibleSpaceBar(
                   title: Text(lbl.recordsTitle),
-                  titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
                 ),
               ),
               _FigureSliver(figures: learnedFigures),

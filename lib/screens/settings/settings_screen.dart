@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../providers/core_providers.dart';
 import '../../services/user_data_export_service.dart';
+import '../../widgets/back_aware_flexible_space_bar.dart';
 import 'package:go_router/go_router.dart';
 
 const _privacyPolicyUrl = 'https://valooozz.github.io/privacy-policies/kalis/';
@@ -37,9 +38,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           SliverAppBar(
             pinned: true,
             expandedHeight: 120,
-            flexibleSpace: FlexibleSpaceBar(
+            flexibleSpace: BackAwareFlexibleSpaceBar(
               title: Text(lbl.settingsTitle),
-              titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
             ),
           ),
           SliverList(

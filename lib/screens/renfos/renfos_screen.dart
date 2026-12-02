@@ -4,6 +4,7 @@ import 'package:kalis/l10n/app_localizations.dart';
 import 'package:kalis/providers/renfo_providers.dart';
 import 'package:kalis/widgets/renfo_card.dart';
 import 'package:kalis/widgets/help_dialog_button.dart';
+import 'package:kalis/widgets/back_aware_flexible_space_bar.dart';
 import 'renfo_form_dialog.dart';
 import 'renfo_detail_dialog.dart';
 
@@ -26,6 +27,7 @@ class RenfosScreen extends ConsumerWidget {
                 SliverAppBar(
                   pinned: true,
                   expandedHeight: 120,
+                  centerTitle: false,
                   actions: [
                     HelpDialogButton(
                       tooltip: lbl.renfosHelpTitle,
@@ -34,9 +36,8 @@ class RenfosScreen extends ConsumerWidget {
                       closeLabel: lbl.buttonClose,
                     ),
                   ],
-                  flexibleSpace: FlexibleSpaceBar(
+                  flexibleSpace: BackAwareFlexibleSpaceBar(
                     title: Text(lbl.renfosTitle),
-                    titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
                   ),
                 ),
                 SliverFillRemaining(
@@ -52,6 +53,7 @@ class RenfosScreen extends ConsumerWidget {
               SliverAppBar(
                 pinned: true,
                 expandedHeight: 120,
+                centerTitle: false,
                 actions: [
                   HelpDialogButton(
                     tooltip: lbl.renfosHelpTitle,
@@ -60,9 +62,8 @@ class RenfosScreen extends ConsumerWidget {
                     closeLabel: lbl.buttonClose,
                   ),
                 ],
-                flexibleSpace: FlexibleSpaceBar(
+                flexibleSpace: BackAwareFlexibleSpaceBar(
                   title: Text(lbl.renfosTitle),
-                  titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
                 ),
               ),
               SliverList.builder(
