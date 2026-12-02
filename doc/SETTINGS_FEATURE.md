@@ -132,7 +132,7 @@ Scaffold(
 
 La section « Aide » propose « Revoir l'introduction », qui ouvre la route `/onboarding`, une tuile « Langue » permettant de choisir Français ou Anglais, et une option « Afficher les bulles d'aide ». La langue est persistée sous `app_locale` dans SharedPreferences par `AppLocaleNotifier`; le choix réactualise `locale` dans `KalisApp`.
 
-Au premier lancement, tant qu'aucune langue n'est enregistrée, le routeur redirige vers `/language`. `LanguageSelectionScreen` propose les deux langues, puis dirige l'utilisateur vers `/onboarding` si l'introduction reste à voir ou vers `/figures` sinon.
+Au démarrage, `_StartupScreen` attend les préférences puis redirige vers `/language` tant qu'aucune langue n'est enregistrée. `LanguageSelectionScreen` propose les deux langues, puis l'écran initial dirige l'utilisateur vers `/onboarding` si l'introduction reste à voir ou vers `/today` sinon.
 
 L'option d'aide stocke sa valeur sous `help_bubbles_enabled` dans SharedPreferences et masque les boutons `?` de Today, Planning, Lieux et Renfos lorsqu'elle est désactivée.
 
@@ -195,8 +195,10 @@ La section Compte contient une tuile « Demander la suppression du compte ». Lo
 > "Ce compte Google est déjà lié à un autre compte Kalis. Veux-tu te connecter à ce compte ? Tes données actuelles ne seront pas migrées."
 
 **Actions** :
-1. Bouton "Annuler" (TextButton) → Ferme le dialogue, retourne `false`
-2. Bouton "Confirmer" (FilledButton) → Connecte avec le compte Google existant, retourne `true`
+1. Bouton "Annuler" (TextButton) → Ferme le dialogue sans changer de compte
+2. Bouton "Confirmer" (FilledButton) → Tente `FirebaseAuth.instance.signInWithCredential(credential)` avec un indicateur de chargement dans le bouton
+
+Pendant la tentative de connexion, les deux boutons sont désactivés. En cas d'échec, le dialogue reste ouvert, le chargement est retiré et un SnackBar affiche `settingsLinkGoogleError`; en cas de succès, le dialogue se ferme.
 
 **Déclenchement** : Levée d'exception `FirebaseAuthException` avec code `'credential-already-in-use'`
 
@@ -536,7 +538,7 @@ FirebaseAuthException(code: 'credential-already-in-use')
 | [lib/l10n/app_localizations.dart](../../lib/l10n/app_localizations.dart) | Clés i18n pour tous les textes |
 | [lib/main.dart](../../lib/main.dart) | Initialisation anonyme au démarrage et application de la locale |
 | [lib/screens/language_selection_screen.dart](../../lib/screens/language_selection_screen.dart) | Sélection initiale Français/Anglais |
-| [lib/core/router/app_router.dart](../../lib/core/router/app_router.dart) | Redirections des routes `/language`, `/onboarding` et `/settings` |
+| [lib/core/router/app_router.dart](../../lib/core/router/app_router.dart) | Routes déclaratives et résolution asynchrone du démarrage vers `/language`, `/onboarding` ou `/today` |
 
 ---
 

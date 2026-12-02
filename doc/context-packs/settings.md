@@ -46,6 +46,7 @@ No sub-dialogs except the inline confirmation dialog for the `credential-already
 - Show confirmation dialog warning that current data will **not** be migrated.
 - Cancel → no change.
 - Confirm → `FirebaseAuth.instance.signInWithCredential(credential)` — this **switches userId**. All Firestore data (scoped to the old userId) becomes inaccessible.
+- While sign-in is in progress, both dialog actions are disabled and the Confirm button shows a loading indicator. On failure, the dialog remains open, loading stops, and a localized error SnackBar is shown.
 
 **User cancels Google sign-in** (`googleUser == null`) → early return, no error shown.
 

@@ -72,7 +72,7 @@ lib/
 │
 ├── core/                              # Infrastructure globale
 │   ├── router/
-│   │   └── app_router.dart           # Routes Go Router + redirection d'auth
+│   │   └── app_router.dart           # Routes Go Router + résolution asynchrone du démarrage
 │   ├── theme/
 │   │   └── app_theme.dart            # Thème global (light/dark)
 │   └── utils/
@@ -492,7 +492,7 @@ La localisation est gérée via le système officiel Flutter avec des fichiers `
 - `l10n/app_localizations_fr.dart` : Implémentation français
 - `l10n/app_localizations_en.dart` : Implémentation anglais
 
-`appLocaleProvider` charge la valeur `fr` ou `en` enregistrée sous `app_locale` dans SharedPreferences. Tant qu'aucune valeur n'est enregistrée, le routeur redirige vers `/language`.
+`appLocaleProvider` charge la valeur `fr` ou `en` enregistrée sous `app_locale` dans SharedPreferences. Au démarrage, `_StartupScreen` attend la résolution de l'état d'authentification, de la préférence de langue et de l'indicateur d'introduction, puis utilise `context.go()` pour ouvrir `/language`, `/onboarding` ou `/today`. Tant qu'aucune valeur de locale n'est enregistrée, l'écran initial redirige vers `/language`.
 
 Pour ajouter une langue supplémentaire, voir [Flutter i18n documentation](https://flutter.dev/docs/development/accessibility-and-localization/internationalization).
 

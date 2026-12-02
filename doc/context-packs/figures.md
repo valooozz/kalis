@@ -94,6 +94,9 @@ Transitions are triggered from `FigureStatusPickerDialog`, which calls `figureRe
 - Filter is applied in `figuresProvider` before the stream reaches the UI.
 - `ColorFilterDialog` sets/clears this provider.
 
+**Empty state**
+- When the figure list is empty, `FiguresScreen` renders `_EmptyFigures` through `SliverFillRemaining` and exposes the add action directly. The three status sections are not rendered in this state.
+
 **Deletion cascade**
 - Deleting a figure removes all associated `JournalEntryModel`, `TrainingDoneModel`, and `TrainingPlannedModel` documents (handled in `FigureRepository.delete()`).
 

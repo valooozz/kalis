@@ -217,7 +217,7 @@ enum RecordUnit {
 - ✅ Groupement par section sticky (headers restent visibles)
 - ✅ Réordonnement drag-and-drop (au sein d'une section)
 - ✅ Filtrage par couleur en temps réel
-- ✅ Vide state gracieux (message si aucune figure)
+- ✅ État vide gracieux: lorsque aucune figure n'est enregistrée, `SliverFillRemaining` affiche le composant `_EmptyFigures` avec son action d'ajout, sans afficher les sections par statut
 
 ---
 

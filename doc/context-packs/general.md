@@ -94,6 +94,8 @@ The `MainScreen` hosts a `BottomNavigationBar` with 3 tabs:
 /planning    PlanningScreen    — 14-day planner
 ```
 
+Startup routing is resolved by `_StartupScreen`, which awaits authentication, locale, and onboarding preferences and then opens `/language`, `/onboarding`, or `/today`.
+
 Additional app screens are full-page routes outside the tab shell:
 
 ```

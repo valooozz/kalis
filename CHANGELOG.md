@@ -1,5 +1,11 @@
 # Version 1
 
+## v1.27.1
+
+- Correction de l'erreur au démarrage: la sélection de la langue et l'introduction sont désormais résolues par l'écran initial après chargement de l'état d'authentification et des préférences.
+- Correction de l'état vide sur l'écran Figures lorsque aucune figure n'est enregistrée.
+- Ajout d'un indicateur de chargement pendant la confirmation d'une connexion à un compte Google déjà utilisé.
+
 ## v1.27.0
 
 - Ajout d'un export JSON des données de l'utilisateur depuis les paramètres, avec partage via les applications disponibles sur l'appareil.
