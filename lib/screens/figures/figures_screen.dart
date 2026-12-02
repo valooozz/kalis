@@ -23,10 +23,6 @@ class FiguresScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Erreur : $e')),
         data: (figures) {
-          if (figures.isEmpty) {
-            return _EmptyFigures(onAdd: () => _openAddDialog(context));
-          }
-
           // Groupement par statut
           final learned = figures
               .where((f) => f.state == FigureState.learned)
@@ -86,25 +82,30 @@ class FiguresScreen extends ConsumerWidget {
                   titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
                 ),
               ),
-              _FigureSection(
-                label: '${lbl.stateLearned} (${learned.length})',
-                figures: learned,
-                state: FigureState.learned,
-              ),
-
-              _FigureSection(
-                label: '${lbl.stateLearning} (${learning.length})',
-                figures: learning,
-                state: FigureState.learning,
-              ),
-
-              _FigureSection(
-                label: '${lbl.stateToLearn} (${toLearn.length})',
-                figures: toLearn,
-                state: FigureState.toLearn,
-              ),
-              // Padding en bas pour le FAB
-              const SliverToBoxAdapter(child: SizedBox(height: 80)),
+              if (figures.isEmpty)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: _EmptyFigures(onAdd: () => _openAddDialog(context)),
+                )
+              else ...[
+                _FigureSection(
+                  label: '${lbl.stateLearned} (${learned.length})',
+                  figures: learned,
+                  state: FigureState.learned,
+                ),
+                _FigureSection(
+                  label: '${lbl.stateLearning} (${learning.length})',
+                  figures: learning,
+                  state: FigureState.learning,
+                ),
+                _FigureSection(
+                  label: '${lbl.stateToLearn} (${toLearn.length})',
+                  figures: toLearn,
+                  state: FigureState.toLearn,
+                ),
+                // Padding en bas pour le FAB
+                const SliverToBoxAdapter(child: SizedBox(height: 80)),
+              ],
             ],
           );
         },
