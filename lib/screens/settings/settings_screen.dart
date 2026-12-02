@@ -294,28 +294,60 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     AuthCredential credential,
     AppLocalizations lbl,
   ) async {
-    final confirmed = await showDialog<bool>(
+    await showDialog<void>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: Text(lbl.settingsAlreadyLinkedTitle),
-        content: Text(lbl.settingsAlreadyLinkedContent),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(lbl.buttonCancel),
+      builder: (dialogContext) {
+        var isSigningIn = false;
+
+        return StatefulBuilder(
+          builder: (dialogContext, setDialogState) => AlertDialog(
+            title: Text(lbl.settingsAlreadyLinkedTitle),
+            content: Text(lbl.settingsAlreadyLinkedContent),
+            actions: [
+              TextButton(
+                onPressed: isSigningIn
+                    ? null
+                    : () => Navigator.of(dialogContext).pop(),
+                child: Text(lbl.buttonCancel),
+              ),
+              FilledButton(
+                onPressed: isSigningIn
+                    ? null
+                    : () async {
+                        setDialogState(() => isSigningIn = true);
+                        try {
+                          await FirebaseAuth.instance.signInWithCredential(
+                            credential,
+                          );
+                          if (dialogContext.mounted) {
+                            Navigator.of(dialogContext).pop();
+                          }
+                        } catch (_) {
+                          if (dialogContext.mounted) {
+                            setDialogState(() => isSigningIn = false);
+                          }
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(lbl.settingsLinkGoogleError),
+                              ),
+                            );
+                          }
+                        }
+                      },
+                child: isSigningIn
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(lbl.buttonConfirm),
+              ),
+            ],
           ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(lbl.buttonConfirm),
-          ),
-        ],
-      ),
+        );
+      },
     );
-
-    if (confirmed != true) return;
-
-    // Connexion avec le compte Google existant
-    await FirebaseAuth.instance.signInWithCredential(credential);
   }
 }
 
