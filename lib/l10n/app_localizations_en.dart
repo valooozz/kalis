@@ -280,6 +280,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAccountSection => 'Account';
 
   @override
+  String get settingsExportData => 'Export my data';
+
+  @override
+  String get settingsExportDataSubtitle =>
+      'Share a JSON copy of your Firestore data';
+
+  @override
+  String get settingsExportDataUnavailable =>
+      'Unable to retrieve account information.';
+
+  @override
+  String get settingsExportDataError => 'Data export failed.';
+
+  @override
   String get settingsDeleteAccount => 'Request account deletion';
 
   @override

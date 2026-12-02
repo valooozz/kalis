@@ -590,6 +590,30 @@ abstract class AppLocalizations {
   /// **'Compte'**
   String get settingsAccountSection;
 
+  /// No description provided for @settingsExportData.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter mes données'**
+  String get settingsExportData;
+
+  /// No description provided for @settingsExportDataSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager une copie JSON de vos données Firestore'**
+  String get settingsExportDataSubtitle;
+
+  /// No description provided for @settingsExportDataUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de récupérer les informations du compte.'**
+  String get settingsExportDataUnavailable;
+
+  /// No description provided for @settingsExportDataError.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'export des données a échoué.'**
+  String get settingsExportDataError;
+
   /// No description provided for @settingsDeleteAccount.
   ///
   /// In fr, this message translates to:

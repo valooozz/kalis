@@ -1,18 +1,30 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kalis/l10n/app_localizations.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../providers/core_providers.dart';
+import '../../services/user_data_export_service.dart';
 import 'package:go_router/go_router.dart';
 
 const _privacyPolicyUrl = 'https://valooozz.github.io/privacy-policies/kalis/';
 
-class SettingsScreen extends ConsumerWidget {
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  bool _isExporting = false;
+
+  @override
+  Widget build(BuildContext context) {
     final lbl = AppLocalizations.of(context)!;
     final isLinkedToGoogle = ref.watch(isLinkedToGoogleProvider);
     final user =
@@ -86,6 +98,22 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: lbl.archivedFiguresSubtitle,
                 onTap: () => context.push('/archived-figures'),
               ),
+              ListTile(
+                leading: Icon(
+                  Icons.download_outlined,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                title: Text(lbl.settingsExportData),
+                subtitle: Text(lbl.settingsExportDataSubtitle),
+                trailing: _isExporting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.chevron_right),
+                onTap: _isExporting ? null : () => _exportUserData(user, lbl),
+              ),
               _SettingsTile(
                 icon: Icons.delete_outline,
                 title: lbl.settingsDeleteAccount,
@@ -113,6 +141,43 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _exportUserData(User? user, AppLocalizations lbl) async {
+    final userId = user?.uid;
+    if (userId == null || userId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(lbl.settingsExportDataUnavailable)),
+      );
+      return;
+    }
+
+    setState(() => _isExporting = true);
+    try {
+      final data = await UserDataExportService(
+        firestore: ref.read(firestoreProvider),
+      ).exportUserData(userId);
+      final jsonBytes = Uint8List.fromList(
+        utf8.encode(const JsonEncoder.withIndent('  ').convert(data)),
+      );
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile.fromData(jsonBytes, mimeType: 'application/json')],
+          fileNameOverrides: [
+            'kalis-data-${DateTime.now().millisecondsSinceEpoch}.json',
+          ],
+          subject: lbl.settingsExportData,
+        ),
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(lbl.settingsExportDataError)));
+      }
+    } finally {
+      if (mounted) setState(() => _isExporting = false);
+    }
   }
 
   Future<void> _requestAccountDeletion(
