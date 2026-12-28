@@ -1,7 +1,8 @@
 ---
-agent: agent
+name: update-docs
 description: Met à jour la documentation du projet Flutter en fonction des différences entre l'état actuel du repo et la branche main
-tools: [execute, read, edit, search, todo]
+target: vscode
+tools: ['execute', 'read', 'edit', 'search', 'todo']
 ---
 
 # Mise à jour de la documentation
@@ -64,5 +65,3 @@ Termine par un court récapitulatif :
 - Les fichiers de documentation modifiés ou créés, avec une phrase par fichier
 - Les changements du code qui ont motivé chaque mise à jour
 - Les points incertains ou les informations manquantes que je dois valider ou compléter
-
-Précision éventuelle de ma part : ${input:focus:Zone ou fonctionnalité à privilégier (optionnel)}

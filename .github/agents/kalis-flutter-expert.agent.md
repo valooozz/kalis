@@ -1,7 +1,8 @@
 ---
 name: kalis-flutter-expert
 description: "Expert Flutter et Dart du projet Kalis. À utiliser pour implémenter une fonctionnalité, corriger un bug ou faire évoluer l'interface, les providers, les modèles ou les repositories de l'application."
-tools: [execute, read, edit, search, todo]
+target: vscode
+tools: ['execute', 'read', 'edit', 'search', 'todo']
 ---
 
 # Expert Flutter — Kalis

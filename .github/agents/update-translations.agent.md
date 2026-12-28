@@ -1,7 +1,8 @@
 ---
-agent: agent
+name: update-translations
 description: Compare les fichiers de traduction ARB du projet et ajoute uniquement les traductions manquantes
-tools: [execute, read, edit, search]
+target: vscode
+tools: ['execute', 'read', 'edit', 'search']
 ---
 
 # Mise à jour des traductions
@@ -35,5 +36,3 @@ Vérifie tous les fichiers de traduction du projet et complète uniquement les c
 ## 4. Résumé
 
 Indique brièvement si des traductions manquantes ont été ajoutées ou si aucune modification n'était nécessaire. En cas de changement, liste les fichiers ARB modifiés et les clés ajoutées par locale. Signale toute ambiguïté linguistique ou métadonnée manquante plutôt que de deviner.
-
-Précision éventuelle : ${input:focus:Locale ou zone à vérifier (optionnel)}
