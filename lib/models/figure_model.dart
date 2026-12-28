@@ -81,6 +81,7 @@ class FigureModel {
   final bool active;
   final bool favorite;
   final bool archived;
+  final String note;
 
   const FigureModel({
     required this.id,
@@ -96,6 +97,7 @@ class FigureModel {
     this.active = false,
     this.favorite = false,
     this.archived = false,
+    this.note = '',
   });
 
   factory FigureModel.fromFirestore(Map<String, dynamic> data, String id) {
@@ -128,6 +130,7 @@ class FigureModel {
       active: data['active'] ?? false,
       favorite: data['favorite'] ?? false,
       archived: data['archived'] ?? false,
+      note: data['note'] as String? ?? '',
     );
   }
 
@@ -145,6 +148,7 @@ class FigureModel {
       'active': active,
       'favorite': favorite,
       'archived': archived,
+      'note': note,
     };
   }
 
@@ -162,6 +166,7 @@ class FigureModel {
     bool? active,
     bool? favorite,
     bool? archived,
+    String? note,
     bool clearStartDate = false,
     bool clearEndDate = false,
     bool clearRecord = false,
@@ -180,6 +185,7 @@ class FigureModel {
       active: active ?? this.active,
       favorite: favorite ?? this.favorite,
       archived: archived ?? this.archived,
+      note: note ?? this.note,
     );
   }
 

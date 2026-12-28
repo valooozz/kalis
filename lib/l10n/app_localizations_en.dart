@@ -161,6 +161,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buttonSave => 'Save';
 
   @override
+  String get editFigureNote => 'Edit figure note';
+
+  @override
+  String get figureNoteHint => 'Add a note for this figure...';
+
+  @override
   String get buttonAdd => 'Add';
 
   @override

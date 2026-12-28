@@ -56,6 +56,8 @@
     "buttonCancel": "Annuler",
     "buttonClose": "Fermer",
     "buttonSave": "Enregistrer",
+    "editFigureNote": "Modifier la note",
+    "figureNoteHint": "Ajouter une note pour cette figure...",
     "buttonAdd": "Ajouter",
     "buttonEdit": "Modifier",
     "buttonDelete": "Supprimer",

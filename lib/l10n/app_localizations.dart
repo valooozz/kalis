@@ -392,6 +392,18 @@ abstract class AppLocalizations {
   /// **'Enregistrer'**
   String get buttonSave;
 
+  /// No description provided for @editFigureNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la note'**
+  String get editFigureNote;
+
+  /// No description provided for @figureNoteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une note pour cette figure...'**
+  String get figureNoteHint;
+
   /// No description provided for @buttonAdd.
   ///
   /// In fr, this message translates to:

@@ -4,6 +4,7 @@ import 'package:kalis/core/utils/firestore_write_utils.dart';
 import 'package:kalis/l10n/app_localizations.dart';
 import 'package:kalis/screens/figures/figure_detail_dialog.dart';
 import 'package:kalis/screens/figures/record_form_dialog.dart';
+import 'package:kalis/screens/figures/figure_note_edit_dialog.dart';
 import '../../models/figure_model.dart';
 import '../../models/training_done_model.dart';
 import '../../models/journal_entry_model.dart';
@@ -25,12 +26,14 @@ class TodayTrainingDialog extends ConsumerStatefulWidget {
 
 class _TodayTrainingDialogState extends ConsumerState<TodayTrainingDialog> {
   late TextEditingController _controller;
+  late FigureModel _figure;
   JournalEntryModel? _existingEntry;
   bool _hasEditedNote = false;
 
   @override
   void initState() {
     super.initState();
+    _figure = widget.figure;
     _controller = TextEditingController();
     ref.listenManual(todayJournalEntryForFigureProvider(widget.figure.id), (
       _,
@@ -75,32 +78,32 @@ class _TodayTrainingDialogState extends ConsumerState<TodayTrainingDialog> {
             width: 16,
             height: 16,
             decoration: BoxDecoration(
-              color: widget.figure.color.color,
+              color: _figure.color.color,
               shape: BoxShape.circle,
             ),
           ),
           const SizedBox(width: 8),
-          Expanded(child: Text(widget.figure.name)),
+          Expanded(child: Text(_figure.name)),
           IconButton(
             icon: const Icon(Icons.self_improvement),
             onPressed: () => showDialog(
               context: context,
-              builder: (_) => FigureDetailDialog(figure: widget.figure),
+              builder: (_) => FigureDetailDialog(figure: _figure),
             ),
             tooltip: lbl.figuresScreenTitle,
           ),
-          if (widget.figure.state == FigureState.learning)
+          if (_figure.state == FigureState.learning)
             IconButton(
               icon: const Icon(Icons.workspace_premium),
               onPressed: () => _markAsLearned(context),
               tooltip: lbl.markAsLearned,
             ),
-          if (widget.figure.state == FigureState.learned)
+          if (_figure.state == FigureState.learned)
             IconButton(
               icon: const Icon(Icons.emoji_events),
               onPressed: () => showDialog(
                 context: context,
-                builder: (_) => RecordFormDialog(figure: widget.figure),
+                builder: (_) => RecordFormDialog(figure: _figure),
               ),
               tooltip: lbl.recordDialogTitle,
             ),
@@ -110,6 +113,35 @@ class _TodayTrainingDialogState extends ConsumerState<TodayTrainingDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _figure.note.isEmpty
+                    ? Text(
+                        lbl.figureNoteHint,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.outline,
+                        ),
+                      )
+                    : Text(_figure.note, style: theme.textTheme.bodyMedium),
+              ),
+              IconButton(
+                icon: const Icon(Icons.edit_outlined),
+                tooltip: lbl.editFigureNote,
+                onPressed: () async {
+                  final note = await showDialog<String>(
+                    context: context,
+                    builder: (_) => FigureNoteEditDialog(figure: _figure),
+                  );
+                  if (note != null && mounted) {
+                    setState(() => _figure = _figure.copyWith(note: note));
+                  }
+                },
+              ),
+            ],
+          ),
+          if (_figure.note.isNotEmpty) const SizedBox(height: 8),
           if (journalEntriesAsync.valueOrNull case [final lastEntry, ...]) ...[
             Text(
               lastEntry.date.toShortDate(),
@@ -195,7 +227,7 @@ class _TodayTrainingDialogState extends ConsumerState<TodayTrainingDialog> {
       context: context,
       builder: (_) => AlertDialog(
         title: Text(lbl.markAsLearnedTitle),
-        content: Text(lbl.markAsLearnedConfirm(widget.figure.name)),
+        content: Text(lbl.markAsLearnedConfirm(_figure.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
@@ -222,7 +254,7 @@ class _TodayTrainingDialogState extends ConsumerState<TodayTrainingDialog> {
     // Passage à l'état maîtrisée avec la date du jour, et en bas de la liste
     final newOrder = ref.read(nextFigureOrderProvider(FigureState.learned));
     if (newOrder == null) return;
-    final updated = widget.figure.copyWith(
+    final updated = _figure.copyWith(
       state: FigureState.learned,
       endDate: today,
       order: newOrder,

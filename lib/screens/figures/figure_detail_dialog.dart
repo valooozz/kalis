@@ -17,6 +17,7 @@ import '../../core/utils/date_utils.dart';
 import 'figure_form_dialog.dart';
 import 'figure_status_picker_dialog.dart';
 import 'journal_entry_form_dialog.dart';
+import 'figure_note_edit_dialog.dart';
 
 const _favoriteHintSeenKey = 'favorite_hint_seen';
 const _activeHintSeenKey = 'active_hint_seen';
@@ -30,7 +31,13 @@ class FigureDetailDialog extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final lbl = AppLocalizations.of(context)!;
-    final entriesAsync = ref.watch(journalEntriesForFigureProvider(figure.id));
+    final entriesAsync = ref.watch(
+      journalEntriesForFigureProvider(this.figure.id),
+    );
+    final currentFigure =
+        ref.watch(figureByIdProvider(this.figure.id)).valueOrNull ??
+        this.figure;
+    final figure = currentFigure;
 
     return AlertDialog(
       backgroundColor: figure.paused ? theme.colorScheme.outlineVariant : null,
@@ -124,6 +131,12 @@ class FigureDetailDialog extends ConsumerWidget {
                   ),
                 ),
 
+              const Divider(height: 24),
+              _FigureNoteSection(
+                figure: figure,
+                editLabel: lbl.editFigureNote,
+                hintLabel: lbl.figureNoteHint,
+              ),
               Divider(
                 height: 24,
                 color: figure.paused
@@ -460,6 +473,75 @@ class _InfoRow extends StatelessWidget {
           Text(value, style: theme.textTheme.bodyMedium),
         ],
       ),
+    );
+  }
+}
+
+class _FigureNoteSection extends StatefulWidget {
+  final FigureModel figure;
+  final String editLabel;
+  final String hintLabel;
+
+  const _FigureNoteSection({
+    required this.figure,
+    required this.editLabel,
+    required this.hintLabel,
+  });
+
+  @override
+  State<_FigureNoteSection> createState() => _FigureNoteSectionState();
+}
+
+class _FigureNoteSectionState extends State<_FigureNoteSection> {
+  late String _displayedNote;
+
+  @override
+  void initState() {
+    super.initState();
+    _displayedNote = widget.figure.note;
+  }
+
+  @override
+  void didUpdateWidget(covariant _FigureNoteSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.figure.note != widget.figure.note) {
+      _displayedNote = widget.figure.note;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: _displayedNote.isEmpty
+              ? Text(
+                  widget.hintLabel,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.outline,
+                  ),
+                )
+              : Text(_displayedNote, style: theme.textTheme.bodyMedium),
+        ),
+        IconButton(
+          icon: const Icon(Icons.edit_outlined),
+          tooltip: widget.editLabel,
+          onPressed: () async {
+            final note = await showDialog<String>(
+              context: context,
+              builder: (_) => FigureNoteEditDialog(
+                figure: widget.figure.copyWith(note: _displayedNote),
+              ),
+            );
+            if (note != null && mounted) {
+              setState(() => _displayedNote = note);
+            }
+          },
+        ),
+      ],
     );
   }
 }

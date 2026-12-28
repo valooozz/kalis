@@ -116,7 +116,7 @@ final figureByIdProvider = Provider.family<AsyncValue<FigureModel?>, String>((
   id,
 ) {
   return ref
-      .watch(figuresProvider)
+      .watch(allFiguresProvider)
       .whenData((figures) => figures.where((f) => f.id == id).firstOrNull);
 });
 
