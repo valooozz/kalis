@@ -41,7 +41,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planningHelpContent =>
-      'Tap a figure to see its recent and upcoming training sessions.\n\nPress and hold a figure to remove it from that day.\n\nTap + to add a figure.\n\nPress and hold + to start or resume a figure.';
+      'Tap a figure to see its recent and upcoming training sessions.\n\nPress and hold a figure to remove it from that day.\n\nPress and hold a day\'s date to clear its planned figures after confirmation.\n\nTap + to add a figure.\n\nPress and hold + to start or resume a figure.';
+
+  @override
+  String get clearPlanningDayTitle => 'Clear this day?';
+
+  @override
+  String get clearPlanningDayConfirm =>
+      'All figures planned for this day will be removed.';
 
   @override
   String get stateLearned => 'Mastered';
@@ -517,6 +524,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pastPlanningTitle => 'Past sessions';
+
+  @override
+  String get pastPlanningHelpTitle => 'Last sessions';
+
+  @override
+  String get pastPlanningHelpContent =>
+      'The sessions from the last fourteen days are shown.\n\nTap a figure to mark it as practised or not practised.\n\nPress and hold a figure to remove it from that day.';
 
   @override
   String get pastPlanningMarkDoneTitle => 'Mark as practised';

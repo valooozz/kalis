@@ -41,7 +41,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get planningHelpContent =>
-      'Appuie sur une figure pour voir ses derniers et prochains entraînements. \n\nMaintiens une figure pour la retirer de cette journée. \n\nAppuie sur + pour ajouter une figure. \n\nMaintiens + pour commencer ou reprendre une figure.';
+      'Appuie sur une figure pour voir ses derniers et prochains entraînements. \n\nMaintiens une figure pour la retirer de cette journée. \n\nMaintiens la date d\'un jour pour vider ses figures prévues après confirmation. \n\nAppuie sur + pour ajouter une figure. \n\nMaintiens + pour commencer ou reprendre une figure.';
+
+  @override
+  String get clearPlanningDayTitle => 'Vider cette journée ?';
+
+  @override
+  String get clearPlanningDayConfirm =>
+      'Toutes les figures prévues pour cette journée seront retirées.';
 
   @override
   String get stateLearned => 'Maîtrisées';
@@ -522,6 +529,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pastPlanningTitle => 'Séances passées';
+
+  @override
+  String get pastPlanningHelpTitle => 'Séances passées';
+
+  @override
+  String get pastPlanningHelpContent =>
+      'Les séances des quatorze derniers jours sont affichées.\n\nAppuie sur une figure pour la marquer comme travaillée ou non travaillée.\n\nMaintiens une figure pour la retirer de cette journée.';
 
   @override
   String get pastPlanningMarkDoneTitle => 'Marquer comme travaillée';

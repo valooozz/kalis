@@ -83,6 +83,23 @@ class TrainingPlannedRepository {
     await batch.commit();
   }
 
+  Future<void> removeAllForDate(DateTime date) async {
+    final dayStart = DateTime(date.year, date.month, date.day);
+    final dayEnd = DateTime(date.year, date.month, date.day, 23, 59, 59);
+    final snapshot = await _collection
+        .where('date', isGreaterThanOrEqualTo: dayStart.toIso8601String())
+        .where('date', isLessThanOrEqualTo: dayEnd.toIso8601String())
+        .get();
+
+    if (snapshot.docs.isEmpty) return;
+
+    final batch = _firestore.batch();
+    for (final doc in snapshot.docs) {
+      batch.delete(doc.reference);
+    }
+    await batch.commit();
+  }
+
   Future<bool> exists(String figureId, DateTime date) async {
     final docId = '${figureId}_${date.toIso8601String().substring(0, 10)}';
     final doc = await _collection.doc(docId).get();

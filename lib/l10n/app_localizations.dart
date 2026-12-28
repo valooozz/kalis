@@ -161,8 +161,20 @@ abstract class AppLocalizations {
   /// No description provided for @planningHelpContent.
   ///
   /// In fr, this message translates to:
-  /// **'Appuie sur une figure pour voir ses derniers et prochains entraînements. \n\nMaintiens une figure pour la retirer de cette journée. \n\nAppuie sur + pour ajouter une figure. \n\nMaintiens + pour commencer ou reprendre une figure.'**
+  /// **'Appuie sur une figure pour voir ses derniers et prochains entraînements. \n\nMaintiens une figure pour la retirer de cette journée. \n\nMaintiens la date d\'un jour pour vider ses figures prévues après confirmation. \n\nAppuie sur + pour ajouter une figure. \n\nMaintiens + pour commencer ou reprendre une figure.'**
   String get planningHelpContent;
+
+  /// No description provided for @clearPlanningDayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vider cette journée ?'**
+  String get clearPlanningDayTitle;
+
+  /// No description provided for @clearPlanningDayConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les figures prévues pour cette journée seront retirées.'**
+  String get clearPlanningDayConfirm;
 
   /// No description provided for @stateLearned.
   ///
@@ -1009,6 +1021,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Séances passées'**
   String get pastPlanningTitle;
+
+  /// No description provided for @pastPlanningHelpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séances passées'**
+  String get pastPlanningHelpTitle;
+
+  /// No description provided for @pastPlanningHelpContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les séances des quatorze derniers jours sont affichées.\n\nAppuie sur une figure pour la marquer comme travaillée ou non travaillée.\n\nMaintiens une figure pour la retirer de cette journée.'**
+  String get pastPlanningHelpContent;
 
   /// No description provided for @pastPlanningMarkDoneTitle.
   ///

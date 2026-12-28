@@ -104,15 +104,18 @@ class _DayHeader extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              Text(
-                isToday
-                    ? lbl.today
-                    : date.toShortLabel(Localizations.localeOf(context)),
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: isToday
-                      ? theme.colorScheme.primary
-                      : theme.colorScheme.onSurface,
+              GestureDetector(
+                onLongPress: () => _clearDay(context, ref, date),
+                child: Text(
+                  isToday
+                      ? lbl.today
+                      : date.toShortLabel(Localizations.localeOf(context)),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: isToday
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.onSurface,
+                  ),
                 ),
               ),
               if (activity != null && activity.isNotEmpty) ...[
@@ -143,6 +146,46 @@ class _DayHeader extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  void _clearDay(BuildContext context, WidgetRef ref, DateTime date) {
+    detachFirestoreWrite(
+      _clearDayAfterCheck(context, ref, date),
+      operation: 'clearing planned figures for a day',
+    );
+  }
+
+  Future<void> _clearDayAfterCheck(
+    BuildContext context,
+    WidgetRef ref,
+    DateTime date,
+  ) async {
+    final figures = ref.read(figuresForDayProvider(date)).valueOrNull;
+    if (figures == null || figures.isEmpty || !context.mounted) return;
+
+    final lbl = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(lbl.clearPlanningDayTitle),
+        content: Text(lbl.clearPlanningDayConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(lbl.buttonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(lbl.buttonConfirm),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !context.mounted) return;
+    final repository = ref.read(trainingPlannedRepositoryProvider);
+    if (repository == null) return;
+    await repository.removeAllForDate(date);
   }
 }
 
