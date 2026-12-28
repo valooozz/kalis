@@ -1,5 +1,12 @@
 # Version 1
 
+## v1.28.0
+
+- Note persistante éditable sur chaque figure depuis ses détails et la séance du jour.
+- Vidage d'une journée de planification par appui long sur son en-tête, avec confirmation.
+- Aide contextuelle sur la vue des séances passées.
+- Ouverture d'une figure depuis session du jour.
+
 ## v1.27.3
 
 - Nouveau google-service.json pour signature du Play Store

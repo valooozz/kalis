@@ -51,6 +51,10 @@ Relevant `FigureModel` fields: `state`, `startDate`, `paused`, `order`.
 
 **Removing a figure** (long-press): deletes both `TrainingPlanned` *and* `TrainingDone` for that figure+date if both exist.
 
+**Clearing a day** (long-press on the day header): shows a confirmation, then calls `TrainingPlannedRepository.removeAllForDate(date)` to remove every planned figure for that day.
+
+**Past planning help**: `PastPlanningDialog` includes a contextual help button describing the past-session view and its tap/long-press actions.
+
 **`availableFiguresForDayProvider(date)`** — figures eligible to add to a given day:
 - Excludes figures already planned that day.
 - Excludes `paused` figures.

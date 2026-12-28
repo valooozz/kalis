@@ -115,8 +115,11 @@ class FigureModel {
   final int order;                    // Position dans la liste (pour tri custom)
   final bool paused;                  // Figure actuellement en pause?
   final bool archived;                // Figure retirée des vues actives
+  final String note;                  // Note persistante liée à la figure
 }
 ```
+
+`note` est une note d'information persistante sur la figure, distincte des entrées quotidiennes du journal. Elle peut être affichée et éditée depuis `FigureDetailDialog` et depuis `TodayTrainingDialog` via `FigureNoteEditDialog`.
 
 ### Énumérés associés
 

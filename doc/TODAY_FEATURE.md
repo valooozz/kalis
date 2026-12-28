@@ -55,6 +55,8 @@ TodayTrainingDialog (validation + notes)
 ├── TextEditingController (notes)
 ├── Lecture todayJournalEntryForFigureProvider (notes existantes)
 ├── Lecture journalEntriesForFigureProvider (dernière note visible)
+├── Affiche et permet d'éditer la note persistante de la figure
+├── Bouton d'ouverture de FigureDetailDialog
 ├── Actions:
 │   ├── ⭐ Marquer comme maîtrisée (si learning)
 │   ├── 🏆 Enregistrer record (si learned)
@@ -290,8 +292,11 @@ Voir [documentation Figures](FIGURES_FEATURE.md#figuremodel)
 |-------|------|------------|--------------|
 | **Notes** | TextField | ❌ Non | Pré-rempli si entrée exist. aujourd'hui |
 | **Dernière note** | Text + date | ❌ Optionnel | Affichée au-dessus du champ si une ancienne entrée existe |
+| **Note de figure** | Texte + bouton d'édition | ❌ Optionnel | Note persistante stockée sur `FigureModel.note`, indépendante des entrées journalières |
 | **Bouton ⭐** | IconButton | ❌ Optionnel | Visible si state = learning |
 | **Bouton 🏆** | IconButton | ❌ Optionnel | Visible si state = learned |
+
+Une action dédiée ouvre `FigureDetailDialog` pour la figure courante. Depuis `TodayTrainingDialog`, la note persistante peut être modifiée via `FigureNoteEditDialog`; une note vide affiche l'invité « Ajouter une note pour cette figure... ». Le dialogue suit les mises à jour de `figureByIdProvider` afin de refléter la note et l'état courant.
 
 **Logique de chargement des notes**
 

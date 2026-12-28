@@ -190,6 +190,9 @@ Les champs pertinents pour le planning :
 5. **Ajouter figure** : Bouton [+] en bas à droite
 6. **Long-press** : Supprimer une figure de la planification
 7. **Clic figure** : Voir dates d'entraînement précédente/suivante
+8. **Long-press sur l'en-tête du jour** : Ouvrir la confirmation de vidage de toutes les figures planifiées pour ce jour
+
+Le vidage d'une journée utilise `TrainingPlannedRepository.removeAllForDate(date)` après confirmation. L'historique des séances passées reste accessible via `PastPlanningDialog`, qui propose désormais une aide contextuelle.
 
 ---
 
