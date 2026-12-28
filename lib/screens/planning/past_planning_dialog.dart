@@ -7,6 +7,7 @@ import '../../models/training_done_model.dart';
 import '../../providers/core_providers.dart';
 import '../../providers/planning_providers.dart';
 import '../../widgets/figure_square_card.dart';
+import '../../widgets/help_dialog_button.dart';
 import '../../core/utils/date_utils.dart';
 
 class PastPlanningDialog extends StatelessWidget {
@@ -35,6 +36,12 @@ class PastPlanningDialog extends StatelessWidget {
                     lbl.pastPlanningTitle,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
+                ),
+                HelpDialogButton(
+                  tooltip: lbl.pastPlanningHelpTitle,
+                  title: lbl.pastPlanningHelpTitle,
+                  content: lbl.pastPlanningHelpContent,
+                  closeLabel: lbl.buttonClose,
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
