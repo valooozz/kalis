@@ -24,8 +24,13 @@ const _activeHintSeenKey = 'active_hint_seen';
 
 class FigureDetailDialog extends ConsumerWidget {
   final FigureModel figure;
+  final ValueChanged<FigureModel>? onFigureChanged;
 
-  const FigureDetailDialog({super.key, required this.figure});
+  const FigureDetailDialog({
+    super.key,
+    required this.figure,
+    this.onFigureChanged,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -238,12 +243,15 @@ class FigureDetailDialog extends ConsumerWidget {
                   )
                 else
                   FilledButton.icon(
-                    onPressed: () {
+                    onPressed: () async {
                       Navigator.of(context).pop();
-                      showDialog(
+                      final updated = await showDialog<FigureModel>(
                         context: context,
                         builder: (_) => FigureFormDialog(figure: figure),
                       );
+                      if (updated != null) {
+                        onFigureChanged?.call(updated);
+                      }
                     },
                     icon: const Icon(Icons.edit),
                     label: Text(lbl.buttonEdit),

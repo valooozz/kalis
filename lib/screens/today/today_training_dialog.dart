@@ -35,6 +35,13 @@ class _TodayTrainingDialogState extends ConsumerState<TodayTrainingDialog> {
     super.initState();
     _figure = widget.figure;
     _controller = TextEditingController();
+    ref.listenManual(figureByIdProvider(widget.figure.id), (_, figureAsync) {
+      figureAsync.whenData((figure) {
+        if (figure != null && mounted) {
+          setState(() => _figure = figure);
+        }
+      });
+    });
     ref.listenManual(todayJournalEntryForFigureProvider(widget.figure.id), (
       _,
       entryAsync,
@@ -88,7 +95,14 @@ class _TodayTrainingDialogState extends ConsumerState<TodayTrainingDialog> {
             icon: const Icon(Icons.self_improvement),
             onPressed: () => showDialog(
               context: context,
-              builder: (_) => FigureDetailDialog(figure: _figure),
+              builder: (_) => FigureDetailDialog(
+                figure: _figure,
+                onFigureChanged: (figure) {
+                  if (mounted) {
+                    setState(() => _figure = figure);
+                  }
+                },
+              ),
             ),
             tooltip: lbl.figuresScreenTitle,
           ),

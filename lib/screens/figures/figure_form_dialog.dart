@@ -173,7 +173,7 @@ class _FigureFormDialogState extends ConsumerState<FigureFormDialog> {
         figureRepository.update(updated),
         operation: 'updating a figure',
       );
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(updated);
     } else {
       detachFirestoreWrite(
         _createFigure(figureRepository, name),
