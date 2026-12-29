@@ -263,7 +263,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
       // Liaison du compte anonyme au compte Google
       final user = FirebaseAuth.instance.currentUser;
-      await user?.linkWithCredential(credential);
+      if (user == null) {
+        throw FirebaseAuthException(code: 'no-current-user');
+      }
+      await user.linkWithCredential(credential);
 
       // Forcer le rechargement pour mettre à jour les providers
       await FirebaseAuth.instance.currentUser?.reload();
@@ -284,6 +287,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             context,
           ).showSnackBar(SnackBar(content: Text(lbl.settingsLinkGoogleError)));
         }
+      }
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(lbl.settingsLinkGoogleError)));
       }
     }
   }

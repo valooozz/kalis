@@ -14,11 +14,27 @@
       },
       "oauth_client": [
         {
+          "client_id": "678094034706-8qc4klbtt1sj0grjmiropbbrkeu5g80e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.valooozz.kalis",
+            "certificate_hash": "4a0770a04074a38bf11924b525e0b3c9e19bc39b"
+          }
+        },
+        {
           "client_id": "678094034706-d7355ikgbbkt4pdermeo7c8cub7i55v6.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.valooozz.kalis",
             "certificate_hash": "72888245dff8d653d48d1f8a688c9ec0aca223f1"
+          }
+        },
+        {
+          "client_id": "678094034706-ia684g8pmd635ujcceird8tif6e2kt90.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.valooozz.kalis",
+            "certificate_hash": "43e22d58242341135e30fe60ed38580c659446dc"
           }
         },
         {
